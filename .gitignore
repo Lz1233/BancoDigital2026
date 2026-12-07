@@ -1,7 +1,15 @@
-.env
-temp
+# Entorno Virtual
 
-.venv/
 myenv/
 venv/
-.myenv/
+.env/
+
+# Archivos Temporales
+
+- .pyc
+**pycache**/
+.DS_Store
+
+# Variables Entorno - Secret
+
+.env
