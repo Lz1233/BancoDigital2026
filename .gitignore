@@ -1,0 +1,7 @@
+.env
+temp
+
+.venv/
+myenv/
+venv/
+.myenv/
