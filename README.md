@@ -83,4 +83,3 @@ git push origin main
 Proyecto desarrollado aplicando conceptos de Big Data, Python y bases de datos NoSQL.
 Gustavo Vilchez Rojas
 Fecha: 07.12.2026
-test
