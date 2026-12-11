@@ -13,3 +13,6 @@ venv/
 # Variables Entorno - Secret
 
 .env
+
+# Documentación local
+/README_PRIVADO.md

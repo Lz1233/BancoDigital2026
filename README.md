@@ -57,11 +57,29 @@ BanacoDigital_2026/
 ## 🧰 Requisitos
 
 1. Python 3.10+
-2. MongoDB local (instalado y ejecutando en mongodb://localhost:27017/)
+2. MongoDB local en ejecución. Para la migración, también necesitas un clúster de MongoDB Atlas.
 3. Visual Studio Code con extensiones:
 - Python
 - MongoDB for VS Code
 - GitLens
+
+## ☁️ Migrar de MongoDB local a Atlas
+
+La fase 5 copia los documentos de `Bank_2026.prestamos` a la misma base y colección en Atlas. La carga conserva los `_id` y se puede volver a ejecutar si se interrumpe. Mantén la colección de origen sin cambios durante la copia.
+
+1. En Atlas, autoriza tu IP en **Database & Network Access** y usa un usuario de base de datos con lectura y escritura en `Bank_2026`. En tu clúster, abre **Connect → Drivers → Python** y copia la URI. [Conectar a un clúster Atlas](https://www.mongodb.com/docs/atlas/connect-to-database-deployment/)
+2. En el archivo privado `.env` de la raíz, configura estas variables. Conserva tu URI local si ya la tienes y reemplaza los marcadores de la URI de Atlas. Codifica caracteres reservados de la contraseña, por ejemplo `@` como `%40`. [Formato de la URI](https://www.mongodb.com/docs/manual/reference/connection-string-formats/)
+
+   ```dotenv
+   MONGODB_TARGET=atlas
+   MONGODB_URI=mongodb://localhost:27017/
+   MONGODB_URI_ATLAS=mongodb+srv://<usuario>:<db_password>@cluster0.<id>.mongodb.net/
+   ```
+
+3. Con el kernel de Python del proyecto, ejecuta [la fase 5](scripts/5_Integrated_NoSQL.ipynb). La copia verifica que el conteo en Atlas coincida con el de MongoDB local. Puedes revisar el resultado en **Data Explorer → Bank_2026 → prestamos**.
+4. Ejecuta [la fase 6](scripts/6_Visualization_report.ipynb) para generar los reportes con los datos de Atlas. En `main.ipynb`, la opción 7 ejecuta la migración y luego los reportes cuando el destino es Atlas.
+
+Si al kernel le faltan dependencias, instala `python -m pip install pymongo python-dotenv pandas matplotlib seaborn`. Para volver al flujo local, cambia `MONGODB_TARGET=local` en `.env`.
 
 ## 🌐 Versionamiento
 
